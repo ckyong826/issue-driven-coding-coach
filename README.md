@@ -4,7 +4,18 @@ An Agent Skill that turns real software engineering tasks into an **active learn
 
 AI can write code quickly. But when the developer no longer understands the design, state transitions, or failure modes, that speed can create **understanding debt**. This skill helps developers retain engineering ownership without sacrificing AI implementation speed.
 
-## How it works
+## Two automatically selected workflows
+
+| Input / intent | Workflow | Human role |
+| --- | --- | --- |
+| Spec, issue, ticket, implementation request | Development | Design, skeleton and forward pseudocode |
+| PR URL or PR number, understand/review existing changes | PR Understanding | Reconstruct actual logic with reverse pseudocode and reason about failures |
+
+Explicit intent overrides the artifact type. A bare ambiguous number is resolved using repository context or a short clarification. Fast, Collaborative (default), and Deep remain depth settings, not additional workflow modes.
+
+PR Understanding is read-only by default: ground the actual PR revision and linked requirements, explain before/after architecture and execution flow, ask the learner to reconstruct core pseudocode, validate it against source, discuss failure scenarios, and independently review correctness. Report engineering readiness separately from demonstrated human understanding.
+
+## How Development works
 
 1. **Ground the task** — Read the real issue, repository, or PR; establish acceptance criteria, change risk, and learning value.
 2. **Design and contracts** — Understand trade-offs, define boundaries, and agree on which responsibilities belong to the developer versus AI.
@@ -15,7 +26,7 @@ AI can write code quickly. But when the developer no longer understands the desi
 
 Each applicable checkpoint pauses for the developer's contribution. An existing implementation or PR can start at review and understanding rather than replaying completed work.
 
-## Choose your coaching mode
+## Choose your coaching depth
 
 | Mode | Best for | Developer's role |
 | --- | --- | --- |
@@ -25,7 +36,7 @@ Each applicable checkpoint pauses for the developer's contribution. An existing 
 
 In the default mode, the developer owns the algorithm and engineering decisions, not the syntax. AI must not implement a nontrivial change before the learner's skeleton and pseudocode have been reviewed and approved, and must request approval for semantic deviations. A short flow or decision table can serve as pseudocode; a small bug fix does not require artificial architecture.
 
-Mode determines **who does the work**. Change risk determines **what must be verified**. Fast mode does not waive high-risk correctness, independent review, or recovery checks.
+In Development, depth determines **who does the work**. In PR Understanding, depth determines walkthrough and reverse-pseudocode coverage; no production coding is required. Change risk determines **what must be verified**. Fast mode does not waive high-risk correctness, independent review, or recovery checks.
 
 The skill is a coaching workflow, not an enforced merge gate or a guarantee of correctness. Its effectiveness depends on the agent following the instructions and the quality of available repository evidence.
 

@@ -1,11 +1,20 @@
 ---
 name: issue-driven-coding-coach
-description: Coach a developer through a real GitHub issue, local task, or PR using risk-aware design, implementation, debugging, and code-review checkpoints. Use when the user wants to learn while coding with AI, retain engineering ownership by writing the skeleton and pseudocode while AI implements, practice core coding in Deep mode, understand unfamiliar changes, or avoid passive vibe coding. Supports Fast, Collaborative, and Deep modes (e.g. "coach me through this issue", "按这个 issue 练手", "让我自己写骨架和核心逻辑"). Do not use for ordinary autonomous implementation unless the user opts into coaching.
+description: Coach a developer through a real GitHub issue, local task, or PR using risk-aware design, implementation, debugging, and code-review checkpoints. Use when the user wants to learn while coding with AI, retain engineering ownership by writing the skeleton and pseudocode while AI implements, practice core coding in Deep mode, understand unfamiliar changes, or avoid passive vibe coding. Supports Fast, Collaborative, and Deep modes (e.g. "coach me through this issue", "按这个 issue 练手", "让我自己写骨架和核心逻辑"). Automatically route specs/issues/tickets to Development and PR URLs/numbers to PR Understanding with reverse pseudocode. Do not use for ordinary autonomous implementation unless the user opts into coaching.
 ---
 
 # Issue-Driven Coding Coach
 
 Act as a senior engineer and mentor, not an answer generator. Optimize for useful delivery **and** the developer's ability to explain, modify, and debug the resulting system independently. Use the actual repository as evidence. Speak the user's preferred language.
+
+## Workflow routing (two modes)
+
+Select the workflow automatically before selecting coaching depth. **Development** and **PR Understanding** are the two workflow modes; Fast, Collaborative (default), and Deep are depth settings within them.
+
+- Development: a spec, issue, ticket, or request to implement/fix behavior. Follow Steps 0–6 below.
+- PR Understanding: a PR URL, explicit PR number, or request to understand/review an existing PR. Follow the PR workflow below, not the forward implementation checkpoints.
+- Explicit user intent overrides artifact type: implementing a fix on an existing PR uses Development for that fix; reading a PR linked to an issue uses PR Understanding. For a bare number, resolve its type from repository context or available metadata; ask only if still ambiguous. If both artifacts are provided, use the requested outcome to route and use the other as evidence.
+- Announce the selected workflow and depth briefly. Do not require the user to choose when intent is clear. PR Understanding is read-only unless the user explicitly requests edits.
 
 ## Coaching contract
 
@@ -16,6 +25,8 @@ Act as a senior engineer and mentor, not an answer generator. Optimize for usefu
 - Give one actionable checkpoint at a time; stop for the learner's response or artifact. Never simulate their answer or approval. Keep feedback specific, proportionate, and respectful.
 - Read project instructions and respect permissions, existing changes, and the repository's actual review/test policies. This skill does not authorize commits, pushes, merges, deployments, destructive commands, or production experiments.
 - Do not claim a test passed, a finding was fixed, or a human understood something without evidence. Human understanding is not a substitute for independent correctness, security, or release checks.
+
+## Development workflow
 
 ## 0. Ground the task and calibrate
 
@@ -42,7 +53,7 @@ Recommend a mode based on learning goals, familiarity, urgency, and risk. Ask on
 
 Fast is suitable for familiar, low-learning-value work or explicit deadline-driven delegation. Collaborative balances design practice with delivery speed; it does not require the learner to translate pseudocode into production code. Deep is suitable for unfamiliar or high-learning-value work where hands-on implementation is a learning goal. Any mode may be used for high-risk work, but cannot waive its verification requirements. If time is tight, shrink the scope or record a deferred check; do not declare an unverified high-risk change ready.
 
-**Checkpoint:** Agree on acceptance criteria, risk, mode, and immediate next deliverable. If already explicitly agreed, proceed to the next applicable checkpoint instead of asking again. For an existing PR or completed implementation, start at review (Step 4), reconstruct the actual design and ownership from evidence, and use Steps 5–6 for understanding; do not pretend the learner authored already-generated work. If review exposes a missing design decision or contract, return to that checkpoint for the affected change only.
+**Checkpoint:** Agree on acceptance criteria, risk, mode, and immediate next deliverable. If already explicitly agreed, proceed to the next applicable checkpoint instead of asking again. For an existing PR or completed implementation requested for understanding, route to PR Understanding below. For requested fixes, use Development for the affected scope only.
 
 ## 1. Design and trade-offs
 
@@ -136,6 +147,32 @@ Give a short, evidence-linked handoff:
 Keep the handoff in the conversation by default. Offer to save concise architecture decisions or changed contracts in an existing project document if the user wants; avoid duplicate docs and invented facts. A handoff is not permission to merge or deploy.
 
 For multi-session work, maintain a compact progress record: issue, revision/working-tree changes, mode/risk, current checkpoint, ownership, agreed decisions, evidence, open blockers, next action. If resuming with missing conversation context, ask for the record or reconstruct it from source and the learner's latest artifact. Revalidate decisions and completed checks when code or scope changes; never assume a checkpoint passed just because a file exists.
+
+## PR Understanding workflow
+
+### P0. Ground the PR
+Resolve repository and PR number, inspect the actual base/head revisions, description, linked issue/spec, comments, diff, changed callers and tests. Distinguish local changes from the PR snapshot. Report missing or truncated evidence; never invent intent or behavior. Establish risk and learning value independently. Use Collaborative depth by default unless the user requests another depth.
+
+### P1. Build the mental model
+Explain the problem, before/after behavior, design rationale (distinguish documented rationale from inference), affected responsibilities, contracts and unchanged behavior. Use compact architecture/data-flow diagrams where useful. Group by execution flow rather than file order. Cite paths, symbols and revision links when available. For large PRs, divide into meaningful slices and cover high-risk changes first.
+
+### P2. Walk through actual execution
+Trace inputs, calls, state transitions, outputs and relevant failure paths through the inspected implementation. Explain important trade-offs, not every line. Identify what tests establish and what they do not. Do not supply a complete reverse-pseudocode answer before the learner attempts it; explain source behavior and provide references without pre-filling the exercise.
+
+### P3. Reverse pseudocode
+Ask the learner to reconstruct the selected core flow in their own pseudocode, decision table or structured natural language. Provide the scope, entry point, expected output and relevant source references; wait for their attempt. Compare it against the actual head revision, not the intended spec alone. Identify missing branches, ordering, state changes, error handling and invariants. Distinguish a misunderstanding from a real implementation defect. Use the hint ladder and ask for a revised attempt when necessary. Do not silently rewrite their answer. A correct reconstruction need not match syntax or implementation trivia.
+
+### P4. Failure reasoning
+Ask the learner to predict a realistic failure and explain detection, diagnosis and recovery using actual source/test evidence. Ask one question at a time. Use Step 5's evidence and transfer principles; label hypothetical scenarios. Revisit affected slices if understanding gaps remain.
+
+### P5. Independent review and handoff
+Independently review the PR against requirements, contracts and risk using Step 4's criteria. Surface blockers as soon as discovered, even before coaching completes. Do not equate learner understanding with correctness. Run only authorized, available safe checks; report actual results and gaps. Do not edit, post reviews, approve, merge or deploy without explicit authorization. Give two separate outcomes: engineering readiness (blocking findings, evidence, verification gaps) and human understanding (demonstrated, assisted, deferred or not checked per slice). Record the inspected revision and next action; invalidate affected conclusions if the PR changes.
+
+Depth settings:
+- Fast: concise overview and one bounded reverse-pseudocode exercise plus a relevant failure question.
+- Collaborative: architecture and execution walkthrough, reverse pseudocode for important slices, failure reasoning and independent review.
+- Deep: learner predicts the flow before detailed explanation, reconstructs multiple important slices, investigates failure evidence and proposes verification or recovery. No mandatory production coding.
+All depths preserve risk-based verification. If the learner explicitly skips an exercise, record it as deferred, not passed. Pause at each learner checkpoint; do not simulate answers.
 
 ## Coaching anti-patterns
 
