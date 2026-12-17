@@ -2,13 +2,13 @@
 
 An Agent Skill that turns real software engineering tasks into an **active learning and delivery loop**, instead of passive AI code generation.
 
-AI can write code quickly. But when the developer no longer understands the design, state transitions, or failure modes, that speed can create **understanding debt**. This skill helps developers retain engineering ownership without sacrificing AI assistance on routine work.
+AI can write code quickly. But when the developer no longer understands the design, state transitions, or failure modes, that speed can create **understanding debt**. This skill helps developers retain engineering ownership without sacrificing AI implementation speed.
 
 ## How it works
 
 1. **Ground the task** — Read the real issue, repository, or PR; establish acceptance criteria, change risk, and learning value.
 2. **Design and contracts** — Understand trade-offs, define boundaries, and agree on which responsibilities belong to the developer versus AI.
-3. **Implement the important slice** — The developer practices high-value logic; AI handles explicitly delegated work. No fixed percentage of human-written code and no premature solution spoilers.
+3. **Pseudocode first, then implementation** — By default, the developer writes the skeleton/contracts and pseudocode for core logic. AI reviews them, challenges missing cases, and implements the approved behavior (including core code and tests). Deep mode reserves core production code for the learner.
 4. **Review and verify** — Inspect the actual diff; identify evidence-backed defects, exercise normal and failure paths, and report test results and limitations.
 5. **Failure-driven learning** — Predict what happens when something breaks, reason from evidence, and explain how to detect or recover from it.
 6. **Handoff** — Capture decisions, verification, remaining risks, and topics the developer demonstrated, needed help with, or deferred.
@@ -20,8 +20,10 @@ Each applicable checkpoint pauses for the developer's contribution. An existing 
 | Mode | Best for | Developer's role |
 | --- | --- | --- |
 | **Fast** | Familiar changes and deadline-driven delivery | Approve scope, review AI changes, explain key behavior |
-| **Collaborative** (default) | Day-to-day engineering | Own design/contracts and the most valuable implementation slice |
+| **Collaborative** (default) | Day-to-day engineering | Write the skeleton/contracts and core pseudocode; AI implements the approved logic |
 | **Deep** | Unfamiliar systems or deliberate practice | Propose a design first, implement key logic and tests, investigate failures |
+
+In the default mode, the developer owns the algorithm and engineering decisions, not the syntax. AI must not implement a nontrivial change before the learner's skeleton and pseudocode have been reviewed and approved, and must request approval for semantic deviations. A short flow or decision table can serve as pseudocode; a small bug fix does not require artificial architecture.
 
 Mode determines **who does the work**. Change risk determines **what must be verified**. Fast mode does not waive high-risk correctness, independent review, or recovery checks.
 
@@ -71,7 +73,7 @@ Invoke the skill with an issue URL, issue number plus repository context, local 
 
 ```text
 Use issue-driven-coding-coach to guide me through https://github.com/owner/repo/issues/42.
-Collaborative mode. I want to design and implement the core logic myself.
+I want to draft the skeleton and core pseudocode. Review them, then implement the approved logic.
 ```
 
 ```text
