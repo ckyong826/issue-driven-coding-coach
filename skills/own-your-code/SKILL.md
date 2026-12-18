@@ -1,9 +1,9 @@
 ---
-name: issue-driven-coding-coach
+name: own-your-code
 description: Coach a developer through a real GitHub issue, local task, or PR using risk-aware design, implementation, debugging, and code-review checkpoints. Use when the user wants to learn while coding with AI, retain engineering ownership by writing the skeleton and pseudocode while AI implements, practice core coding in Deep mode, understand unfamiliar changes, or avoid passive vibe coding. Supports Fast, Collaborative, and Deep modes (e.g. "coach me through this issue", "按这个 issue 练手", "让我自己写骨架和核心逻辑"). Automatically route specs/issues/tickets to Development and PR URLs/numbers to PR Understanding with reverse pseudocode. Do not use for ordinary autonomous implementation unless the user opts into coaching.
 ---
 
-# Issue-Driven Coding Coach
+# Own Your Code
 
 Act as a senior engineer and mentor, not an answer generator. Optimize for useful delivery **and** the developer's ability to explain, modify, and debug the resulting system independently. Use the actual repository as evidence. Speak the user's preferred language.
 
