@@ -1,7 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
-SKILL_NAME="issue-driven-coding-coach"
+SKILL_NAME="own-your-code"
+LEGACY_SKILL_NAME="issue-driven-coding-coach"
 RAW_URL="https://raw.githubusercontent.com/ckyong826/issue-driven-coding-coach/main/skills/${SKILL_NAME}/SKILL.md"
 TARGET_DIR=""
 PROJECT_MODE=0
@@ -71,6 +72,10 @@ install_to() {
   mkdir -p "$dest_dir"
   cp "$TMP_FILE" "${dest_dir}/SKILL.md"
   echo "Installed ${SKILL_NAME} -> ${dest_dir}/SKILL.md"
+  legacy_dir="${base_dir}/${LEGACY_SKILL_NAME}"
+  if [ -e "$legacy_dir" ] || [ -L "$legacy_dir" ]; then
+    echo "Warning: previous skill found at $legacy_dir. Back up or remove it from active skills using its original installer to avoid duplicate coaching." >&2
+  fi
 }
 
 if [ "$PROJECT_MODE" -eq 1 ]; then
