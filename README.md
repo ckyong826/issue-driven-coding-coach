@@ -49,7 +49,7 @@ The skill is a coaching workflow, not an enforced merge gate or a guarantee of c
 Works with Claude Code, Codex, Gemini CLI, OpenCode, Cursor, and any agent supporting the Agent Skills standard:
 
 ```bash
-npx skills add ckyong826/issue-driven-coding-coach
+npx skills add ckyong826/own-your-code
 ```
 
 ### Option 2: One-line Shell Installer (No Node.js required)
@@ -57,17 +57,17 @@ npx skills add ckyong826/issue-driven-coding-coach
 Automatically detects `~/.agents`, `~/.claude`, `~/.codex`, and `~/.gemini` and installs the skill:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ckyong826/issue-driven-coding-coach/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ckyong826/own-your-code/main/install.sh | sh
 ```
 
 Or install into a specific location:
 
 ```bash
 # Project-local (.agents/skills/issue-driven-coding-coach)
-curl -fsSL https://raw.githubusercontent.com/ckyong826/issue-driven-coding-coach/main/install.sh | sh -s -- --project
+curl -fsSL https://raw.githubusercontent.com/ckyong826/own-your-code/main/install.sh | sh -s -- --project
 
 # Custom directory
-curl -fsSL https://raw.githubusercontent.com/ckyong826/issue-driven-coding-coach/main/install.sh | sh -s -- --target ~/.claude/skills
+curl -fsSL https://raw.githubusercontent.com/ckyong826/own-your-code/main/install.sh | sh -s -- --target ~/.claude/skills
 ```
 
 ### Option 3: Manual
@@ -76,7 +76,7 @@ Copy `skills/own-your-code/` into your agent's skills directory (for example `~/
 
 ### Upgrading from `issue-driven-coding-coach`
 
-The skill has been renamed to `own-your-code`; the GitHub repository URL is unchanged for now. Install the new skill using one of the methods above, verify it is available, and disable/remove the old skill through the manager that installed it. For manual installations, move the old skill folder out of the agent's skills directory into a backup location. Do not leave both copies active: they may trigger the same coaching workflow. The shell installer warns if the old folder exists and does not delete it or modify its contents.
+The skill has been renamed to `own-your-code`; the GitHub repository has also moved to `ckyong826/own-your-code`. Install the new skill using one of the methods above, verify it is available, and disable/remove the old skill through the manager that installed it. For manual installations, move the old skill folder out of the agent's skills directory into a backup location. Do not leave both copies active: they may trigger the same coaching workflow. The shell installer warns if the old folder exists and does not delete it or modify its contents.
 
 If you have local customizations, preserve them before removing the old skill. Future invocations should use `own-your-code`.
 
