@@ -1,4 +1,6 @@
-# issue-driven-coding-coach
+# Own Your Code
+
+> AI writes the code. You own the engineering.
 
 An Agent Skill that turns real software engineering tasks into an **active learning and delivery loop**, instead of passive AI code generation.
 
@@ -70,7 +72,13 @@ curl -fsSL https://raw.githubusercontent.com/ckyong826/issue-driven-coding-coach
 
 ### Option 3: Manual
 
-Copy `skills/issue-driven-coding-coach/` into your agent's skills directory (for example `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, or `.agents/skills/`).
+Copy `skills/own-your-code/` into your agent's skills directory (for example `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, or `.agents/skills/`).
+
+### Upgrading from `issue-driven-coding-coach`
+
+The skill has been renamed to `own-your-code`; the GitHub repository URL is unchanged for now. Install the new skill using one of the methods above, verify it is available, and disable/remove the old skill through the manager that installed it. For manual installations, move the old skill folder out of the agent's skills directory into a backup location. Do not leave both copies active: they may trigger the same coaching workflow. The shell installer warns if the old folder exists and does not delete it or modify its contents.
+
+If you have local customizations, preserve them before removing the old skill. Future invocations should use `own-your-code`.
 
 ## Prerequisites
 
@@ -83,22 +91,22 @@ Copy `skills/issue-driven-coding-coach/` into your agent's skills directory (for
 Invoke the skill with an issue URL, issue number plus repository context, local task, or existing PR.
 
 ```text
-Use issue-driven-coding-coach to guide me through https://github.com/owner/repo/issues/42.
+Use own-your-code to guide me through https://github.com/owner/repo/issues/42.
 I want to draft the skeleton and core pseudocode. Review them, then implement the approved logic.
 ```
 
 ```text
-Use issue-driven-coding-coach in Deep mode for this local bug.
+Use own-your-code in Deep mode for this local bug.
 Let me propose a solution first, and help me debug it with hints.
 ```
 
 ```text
-Use issue-driven-coding-coach in Fast mode for this familiar change.
+Use own-your-code in Fast mode for this familiar change.
 I delegate implementation to you, but I want to understand the important trade-offs and failure modes.
 ```
 
 ```text
-用 issue-driven-coding-coach 带我理解这个 PR。先看真实 diff，再问我故障场景。
+用 own-your-code 带我理解这个 PR。先看真实 diff，再问我故障场景。
 ```
 
 ## Evaluation
@@ -110,7 +118,7 @@ See [evaluation scenarios](evals/scenarios.md) for repeatable, manual instructio
 ```text
 .
 ├── skills/
-│   └── issue-driven-coding-coach/
+│   └── own-your-code/
 │       └── SKILL.md
 ├── evals/
 │   └── scenarios.md
