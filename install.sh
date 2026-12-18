@@ -3,7 +3,7 @@ set -eu
 
 SKILL_NAME="own-your-code"
 LEGACY_SKILL_NAME="issue-driven-coding-coach"
-RAW_URL="https://raw.githubusercontent.com/ckyong826/issue-driven-coding-coach/main/skills/${SKILL_NAME}/SKILL.md"
+RAW_URL="https://raw.githubusercontent.com/ckyong826/own-your-code/main/skills/${SKILL_NAME}/SKILL.md"
 TARGET_DIR=""
 PROJECT_MODE=0
 
