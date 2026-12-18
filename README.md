@@ -2,6 +2,8 @@
 
 > AI writes the code. You own the engineering.
 
+<img width="1774" height="887" alt="Own Your Code" src="https://github.com/user-attachments/assets/207ee5a0-1e7b-4a24-bd0c-d27f64ebb374" />
+
 An Agent Skill that turns real software engineering tasks into an **active learning and delivery loop**, instead of passive AI code generation.
 
 AI can write code quickly. But when the developer no longer understands the design, state transitions, or failure modes, that speed can create **understanding debt**. This skill helps developers retain engineering ownership without sacrificing AI implementation speed.
